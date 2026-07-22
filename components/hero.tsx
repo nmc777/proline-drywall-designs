@@ -10,58 +10,56 @@ const highlights = [
 
 export function Hero() {
   return (
-    <section id="home" className="relative isolate overflow-hidden">
-      {/* Background image */}
-      <div className="absolute inset-0 -z-10">
-        <Image
-          src="/images/hero-drywall.png"
-          alt="Freshly finished drywall interior of a modern home under construction"
-          fill
-          priority
-          className="object-cover"
-        />
-        <div className="absolute inset-0 bg-primary/80" />
-        <div className="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/70 to-primary/30" />
-      </div>
+    <section
+      id="home"
+      className="relative overflow-hidden"
+      style={{
+        backgroundColor: '#3d3d3d',
+        backgroundImage: 'url(/images/hero-drywall.png)',
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundAttachment: 'fixed',
+      }}
+    >
+      {/* Dark overlay */}
+      <div className="absolute inset-0" style={{ backgroundColor: 'rgba(0, 0, 0, 0.65)' }} />
 
-      <div className="mx-auto max-w-7xl px-6 py-20 md:py-28 lg:py-36">
-        <div className="max-w-2xl">
-          <span className="inline-flex items-center rounded-full border border-accent/40 bg-accent/10 px-4 py-1.5 text-sm font-medium uppercase tracking-wide text-accent">
-            Windsor &amp; Tecumseh&apos;s Trusted Drywall Contractor
+      <div className="relative z-10 mx-auto max-w-7xl px-6 py-16 md:py-36 lg:py-48">
+        <div className="max-w-3xl">
+          <span className="inline-flex items-center rounded-full border-2 border-orange-500 bg-transparent px-4 py-2 text-xs font-bold uppercase tracking-widest text-orange-500 mb-6">
+            Windsor &amp; Tecumseh's Trusted Drywall Contractor
           </span>
 
-          <h1 className="mt-6 font-heading text-4xl font-semibold uppercase leading-tight tracking-tight text-primary-foreground text-balance sm:text-5xl lg:text-6xl">
+          <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight text-white text-balance">
             Smooth, Flawless Walls &amp; Custom Ceilings
           </h1>
 
-          <p className="mt-6 text-lg leading-relaxed text-primary-foreground/80 text-pretty">
-            Proline Drywall &amp; Designs delivers clean workmanship and expert
-            finishes on every project—big or small. From new home construction to
-            high-end decorative ceilings, we take pride in quality you can see.
+          <p className="mt-6 text-base sm:text-lg leading-relaxed text-white/90 text-pretty">
+            Proline Drywall &amp; Designs delivers clean workmanship and expert finishes on every project—big or small. From new home construction to high-end decorative ceilings, we take pride in quality you can see.
           </p>
 
-          <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
+          <ul className="mt-8 space-y-3 sm:space-y-4">
             {highlights.map((item) => (
-              <li key={item} className="flex items-center gap-2 text-sm font-medium text-primary-foreground">
-                <CheckCircle2 className="h-5 w-5 text-accent" aria-hidden="true" />
-                {item}
+              <li key={item} className="flex items-center gap-3 text-sm sm:text-base font-medium text-white">
+                <CheckCircle2 className="h-5 w-5 text-orange-500 flex-shrink-0" aria-hidden="true" />
+                <span>{item}</span>
               </li>
             ))}
           </ul>
 
-          <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-            <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
-              <a href="#contact">Get a Free Estimate</a>
+          <div className="mt-10 sm:mt-12 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <Button asChild size="lg" className="bg-orange-500 text-white hover:bg-orange-600 font-semibold shadow-lg hover:shadow-xl">
+              <a href="/contact">Get a Free Estimate</a>
             </Button>
             <Button
               asChild
               size="lg"
               variant="outline"
-              className="border-primary-foreground/30 bg-transparent text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground"
+              className="border-white/40 bg-white/10 text-white hover:bg-white/20 font-semibold"
             >
-              <a href="tel:+15195551234" className="flex items-center gap-2">
-                <Phone className="h-5 w-5" aria-hidden="true" />
-                (519) 555-1234
+              <a href="tel:+15195551234" className="flex items-center justify-center gap-2">
+                <Phone className="h-4 w-4" aria-hidden="true" />
+                <span>(519) 555-1234</span>
               </a>
             </Button>
           </div>
